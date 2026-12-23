@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sell your songs from one link · concept by Tosco</title>
+<meta name="description" content="A one-page song shop: fans press play, choose what to pay and get the file. No app to download. Concept by Tosco.">
+<meta property="og:title" content="Sell your songs from one link">
+<meta property="og:description" content="Fans press play, choose what to pay and get the file. No app.">
+<meta property="og:image" content="https://farmeth.github.io/song-shop-concept/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6b500'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23141210'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23f6b500'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{background:#f6b500}html{overflow-x:clip}
+:root{--sun:#f6b500;--ink:#141210;--paper:#fff6dc;--hot:#d8401f;--c:#d8401f}
+*{box-sizing:border-box;margin:0}
+body{font:500 17px/1.5 "Instrument Sans",system-ui,sans-serif;color:var(--ink);padding-bottom:112px;overflow-x:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{width:min(1160px,100% - 40px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-weight:700}
+header span:last-child{font-weight:500}
+.stripe{height:30px;background:linear-gradient(var(--ink) 0 14px,transparent 14px 22px,var(--ink) 22px)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;padding:64px 0 40px}
+h1{font:900 clamp(62px,9.2vw,134px)/.9 "Big Shoulders Display",Impact,sans-serif;letter-spacing:-.015em;text-transform:uppercase}
+.hero p{max-width:31ch;font-size:20px;margin:28px 0 26px}
+.btn{background:var(--ink);color:var(--paper);font-weight:700;padding:16px 26px;border-radius:999px;transition:transform .18s cubic-bezier(.2,.9,.3,1.3)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.deck{position:relative;aspect-ratio:1;width:100%;max-width:540px;justify-self:end;touch-action:none;cursor:grab}
+.deck:active{cursor:grabbing}
+.disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#141210 0 5px,#26221e 6px 7px)}
+.disc:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,246,220,.17) 13%,transparent 19% 50%,transparent 58%,rgba(255,246,220,.13) 63%,transparent 69%)}
+.label{position:absolute;inset:31%;border-radius:50%;background:var(--c);color:var(--paper);display:grid;place-items:center;text-align:center;font:900 clamp(22px,3vw,42px)/.88 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;transition:background .35s}
+.label i{position:absolute;width:11%;aspect-ratio:1;border-radius:50%;background:var(--sun);top:44.5%}
+.label b{transform:translateY(-74%)}.label em{font:600 13px/1 "Instrument Sans",sans-serif;text-transform:none;position:absolute;bottom:20%}
+.arm{position:absolute;right:-1%;top:-3%;width:12%;height:62%;transform-origin:50% 8%;transform:rotate(-9deg);transition:transform .6s cubic-bezier(.3,.9,.3,1)}
+.playing .arm{transform:rotate(16deg)}
+.tracks{background:var(--paper);padding:52px 0 60px}
+h2{font:900 clamp(44px,6vw,80px)/.9 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase}
+.row{display:grid;grid-template-columns:60px 200px 1fr auto;gap:22px;align-items:center;padding:20px 0;border-top:3px solid var(--ink)}
+.row:last-child{border-bottom:3px solid var(--ink)}
+.list{margin-top:32px}
+.pl{width:60px;height:60px;border-radius:50%;background:var(--k);display:grid;place-items:center;transition:transform .18s}
+.pl:hover{transform:scale(1.07)}.pl svg{width:22px;fill:var(--paper)}
+.row h3{font-size:21px;line-height:1.2}.row small{font-size:15px}
+canvas{width:100%;height:58px;display:block;cursor:pointer;touch-action:pan-y}
+.buy{border:3px solid var(--ink);border-radius:999px;padding:11px 20px;font-weight:700;white-space:nowrap;transition:background .15s,color .15s}
+.buy:hover{background:var(--ink);color:var(--paper)}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:72px 0 60px}
+.why dl{display:grid;gap:22px}.why dt{font-weight:700;font-size:20px}.why dd{margin:2px 0 0;max-width:46ch}
+footer{padding:0 0 40px;font-size:15px}footer a{color:inherit;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--paper);z-index:5}
+.bar .wrap{display:flex;align-items:center;gap:18px;height:84px}
+.bar .pl{width:50px;height:50px;background:var(--c);flex:none}
+.bar .t{flex:1;min-width:0}.bar .t b{display:block}
+.prog{height:5px;background:#4a433b;border-radius:3px;margin-top:8px;overflow:hidden}.prog i{display:block;height:100%;width:100%;background:var(--sun);transform-origin:0 0;transform:scaleX(0)}
+.bar .btn{background:var(--sun);color:var(--ink);padding:13px 22px}
+.bar :focus-visible{outline-color:var(--sun)}
+dialog{border:0;padding:0;margin:auto;width:min(440px,100% - 28px);background:var(--paper);color:var(--ink);border-radius:22px}
+dialog::backdrop{background:rgba(20,18,16,.72)}
+.sheet{padding:28px;position:relative}.sheet h3{font:900 46px/.9 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;padding-right:44px}
+.x{position:absolute;right:16px;top:16px;width:44px;height:44px;font-size:26px;line-height:1}
+.amt{font:900 84px/1 "Big Shoulders Display",Impact,sans-serif;margin:18px 0 6px;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--hot);height:36px}
+.sheet .btn{width:100%;margin-top:18px;text-align:center;display:block;text-decoration:none}
+.sheet .btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
+.note{font-size:15px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:44px 0 34px}.deck{justify-self:center;max-width:380px;width:92%;margin-top:16px}
+.row{grid-template-columns:54px 1fr auto;gap:14px}.row canvas{grid-column:1/-1;grid-row:2;height:48px}.pl{width:54px;height:54px}.why{grid-template-columns:1fr;gap:28px;padding:52px 0}.bar .btn{padding:13px 18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stripe" aria-hidden="true"></div>
+<div class="wrap"><header><span>Your Name</span><span>No app. No account.</span></header>
+<section class="hero"><div><h1>Press play.<br>Then own it.</h1><p>Three new songs, straight from me to you. Listen here, pay what you like, keep the file.</p><button class="btn" id="go">Play song one</button></div>
+<div class="deck" id="deck" role="img" aria-label="A record you can spin by dragging"><div class="disc" id="disc"><div class="label"><b id="lab">Song<br>one</b><i></i><em>Your Name</em></div></div>
+<svg class="arm" viewBox="0 0 60 310" aria-hidden="true"><circle cx="30" cy="26" r="24" fill="#fff6dc"/><circle cx="30" cy="26" r="9" fill="#141210"/><path d="M30 34V250l-9 26" stroke="#fff6dc" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="268" width="21" height="36" rx="4" fill="#fff6dc" transform="rotate(18 20 286)"/></svg></div></section></div>
+<section class="tracks"><div class="wrap"><h2>Three songs</h2><div class="list" id="list"></div></div></section>
+<div class="wrap"><section class="why"><h2>One link is the whole shop</h2><dl>
+<div><dt>Fans open it in the browser</dt><dd>Drop the link in a WhatsApp group or a bio. It opens and plays, with nothing to install.</dd></div>
+<div><dt>They choose the price</dt><dd>You set the lowest amount. Anyone who wants to give more can.</dd></div>
+<div><dt>The file is theirs</dt><dd>After payment the download starts right away, so it works offline too.</dd></div></dl></section>
+<footer>Concept sample by Tosco. The songs are short placeholder beats made in code, and no payment is taken. <a href="https://farmeth.github.io/">farmeth.github.io</a></footer></div>
+<div class="bar"><div class="wrap"><button class="pl" id="bp" aria-label="Play"></button><div class="t"><b id="bt">Song one</b><div class="prog"><i id="bi"></i></div></div><button class="btn" id="bb">Buy</button></div></div>
+<dialog id="dlg" aria-labelledby="dt"><div class="sheet"><button class="x" id="cl" aria-label="Close">&times;</button>
+<div id="s1"><h3 id="dt">Song one</h3><div class="amt" id="am">₦1,000</div><label for="rg">Pay what you like, from ₦500</label><input id="rg" type="range" min="500" max="5000" step="100" value="1000"><button class="btn" id="pay">Pay ₦1,000</button><p class="note">Demo checkout. No card is asked for and no money moves.</p></div>
+<div id="s2" hidden><h3>It's yours</h3><p style="margin-top:14px" id="th"></p><a class="btn" id="dl">Download the song</a><a class="btn alt" id="wa" target="_blank" rel="noopener">Send the page on WhatsApp</a></div></div></dialog>
+<script>
+const $=i=>document.getElementById(i),T=[{n:'Song one',s:'Slow and warm',k:'#d8401f',bpm:98,root:45,ch:[[0,3,7],[-4,0,3],[-2,2,5],[0,3,7]],seed:1},{n:'Song two',s:'For the dance floor',k:'#0f6b52',bpm:113,root:43,ch:[[0,4,7],[5,9,12],[-3,0,4],[7,11,14]],seed:2},{n:'Song three',s:'Late night',k:'#2b3fa8',bpm:88,root:41,ch:[[0,3,7],[5,8,12],[-2,2,5],[3,7,10]],seed:3}];
+const play='<svg viewBox="0 0 24 24"><path d="M6 3l16 9-16 9z"/></svg>',pause='<svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>';
+const hz=m=>440*2**((m-69)/12);
+async function make(t){const sr=32000,b=60/t.bpm,len=b*32,c=new OfflineAudioContext(1,Math.ceil(sr*len),sr),m=c.createDynamicsCompressor(),g=c.createGain();g.gain.value=.85;m.connect(g).connect(c.destination);
+ let r=t.seed*9301;const rnd=()=>(r=(r*16807)%2147483647)/2147483647,nb=c.createBuffer(1,sr,sr),nd=nb.getChannelData(0);for(let i=0;i<sr;i++)nd[i]=rnd()*2-1;
+ const tone=(f,at,d,v,type='sine',f2)=>{const o=c.createOscillator(),a=c.createGain();o.type=type;o.frequency.setValueAtTime(f,at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,at+d*.6);a.gain.setValueAtTime(0,at);a.gain.linearRampToValueAtTime(v,at+.006);a.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(a).connect(m);o.start(at);o.stop(at+d)};
+ const hiss=(at,d,v,f)=>{const s=c.createBufferSource(),h=c.createBiquadFilter(),a=c.createGain();s.buffer=nb;h.type='highpass';h.frequency.value=f;a.gain.setValueAtTime(v,at);a.gain.exponentialRampToValueAtTime(.0008,at+d);s.connect(h).connect(a).connect(m);s.start(at,rnd()*.5);s.stop(at+d)};
+ for(let bar=0;bar<8;bar++){const B=bar*4*b,ch=t.ch[bar%4],full=bar>1;
+  [0,1.5,2.5].forEach(x=>tone(150,B+x*b,.28,.8,'sine',46));
+  [.75,1.5,2.75,3.5].forEach(x=>{if(bar||x>1)hiss(B+x*b,.09,.16,1900)});
+  for(let i=0;i<16;i++)hiss(B+i*b/4,.035,i%4==2?.12:.05,7000);
+  if(full)[0,.75,1.5,2.5,3.25].forEach((x,i)=>tone(hz(t.root-12+ch[i%2?2:0]),B+x*b,.42,.5,'triangle',hz(t.root-12+ch[0])));
+  [.5,1.25,2,3].forEach(x=>ch.forEach(n=>tone(hz(t.root+24+n),B+x*b,.5,.085,'triangle')));
+  if(bar>3)for(let i=0;i<8;i++)if(rnd()>.35)tone(hz(t.root+36+ch[Math.floor(rnd()*3)]),B+i*b/2,.36,.11)}
+ return c.startRendering()}
+function wav(b){const d=b.getChannelData(0),v=new DataView(new ArrayBuffer(44+d.length*2)),w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');v.setUint32(4,36+d.length*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,b.sampleRate,true);v.setUint32(28,b.sampleRate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,d.length*2,true);for(let i=0;i<d.length;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true);return URL.createObjectURL(new Blob([v],{type:'audio/wav'}))}
+let cur=0,ang=0,vel=0,drag=null;const au=new Audio();
+T.forEach((t,i)=>{const r=document.createElement('div');r.className='row';r.style.setProperty('--k',t.k);r.innerHTML=`<button class="pl" aria-label="Play ${t.n}">${play}</button><div><h3>${t.n}</h3><small>${t.s}</small></div><canvas aria-hidden="true"></canvas><button class="buy">From ₦500</button>`;$('list').append(r);t.b=r.children[0];t.c=r.children[2];
+ t.b.onclick=()=>toggle(i);r.children[3].onclick=()=>open(i);t.c.onclick=e=>{const q=t.c.getBoundingClientRect(),p=(e.clientX-q.left)/q.width;if(cur!=i||!au.src)load(i);const s=()=>{au.currentTime=p*au.duration;au.play()};au.readyState>0?s():au.addEventListener('loadedmetadata',s,{once:true})}});
+const ready=Promise.all(T.map(async t=>{const b=await make(t),d=b.getChannelData(0),n=90,z=d.length/n|0;t.url=wav(b);t.p=Array.from({length:n},(_,i)=>{let s=0;for(let j=0;j<z;j+=4)s+=d[i*z+j]**2;return Math.sqrt(s/(z/4))});const m=Math.max(...t.p);t.p=t.p.map(v=>v/m);draw(t,0)}));
+function draw(t,p){if(!t.p)return;const c=t.c,r=devicePixelRatio||1,w=c.clientWidth*r,h=c.clientHeight*r;if(c.width!=w|0||c.height!=h|0){c.width=w;c.height=h}const x=c.getContext('2d'),n=t.p.length,s=w/n;x.clearRect(0,0,w,h);t.p.forEach((v,i)=>{x.fillStyle=i/n<p?t.k:'#cdbf98';const k=Math.max(4*r,v**1.3*h);x.fillRect(i*s,(h-k)/2,s*.62,k)})}
+function load(i){cur=i;const t=T[i];au.src=t.url;document.documentElement.style.setProperty('--c',t.k);$('lab').innerHTML=t.n.replace(' ','<br>');$('bt').textContent=t.n;T.forEach((q,j)=>j!=i&&draw(q,0));ui()}
+async function toggle(i){await ready;if(cur!=i||!au.src)load(i);au.paused?au.play():au.pause()}
+function ui(){const on=!au.paused;T.forEach((t,i)=>{const a=on&&i==cur;t.b.innerHTML=a?pause:play;t.b.setAttribute('aria-label',(a?'Pause ':'Play ')+t.n)});$('bp').innerHTML=on?pause:play;$('bp').setAttribute('aria-label',on?'Pause':'Play');$('go').textContent=(on?'Pause ':'Play ')+T[cur].n.toLowerCase();$('deck').classList.toggle('playing',on)}
+['play','pause','ended'].forEach(e=>au.addEventListener(e,ui));au.addEventListener('ended',()=>toggle((cur+1)%3));
+$('go').onclick=$('bp').onclick=()=>toggle(cur);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,at=e=>{const q=$('deck').getBoundingClientRect();return Math.atan2(e.clientY-q.top-q.height/2,e.clientX-q.left-q.width/2)*57.3};
+$('deck').onpointerdown=e=>{drag=at(e);$('deck').setPointerCapture(e.pointerId)};$('deck').onpointermove=e=>{if(drag===null)return;let a=at(e),d=a-drag;if(d>180)d-=360;if(d<-180)d+=360;drag=a;ang+=d;vel=d;if(au.duration)au.currentTime=Math.max(0,Math.min(au.duration-.1,au.currentTime+d/200))};$('deck').onpointerup=$('deck').onpointercancel=()=>drag=null;
+(function f(){if(drag===null){const goal=!au.paused&&!calm?2.4:0;vel+=(goal-vel)*.05;ang+=vel}$('disc').style.transform=`rotate(${ang}deg)`;const p=au.duration?au.currentTime/au.duration:0;$('bi').style.transform=`scaleX(${p})`;if(au.src)draw(T[cur],p);requestAnimationFrame(f)})();
+addEventListener('resize',()=>T.forEach((t,i)=>draw(t,i==cur&&au.duration?au.currentTime/au.duration:0)));
+let bi=0;const N=v=>'₦'+Number(v).toLocaleString('en-US');function open(i){bi=i;$('dt').textContent=T[i].n;$('s1').hidden=false;$('s2').hidden=true;$('dlg').showModal()}
+$('bb').onclick=()=>open(cur);$('cl').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
+$('rg').oninput=()=>{$('am').textContent=N($('rg').value);$('pay').textContent='Pay '+N($('rg').value)};
+$('pay').onclick=async()=>{await ready;const t=T[bi];$('th').textContent=`Thank you. ${t.n} is ready to keep.`;$('dl').href=t.url;$('dl').download=t.n.toLowerCase().replace(' ','-')+'.wav';$('wa').href='https://wa.me/?text='+encodeURIComponent('Listen to this, it plays right in the browser: '+location.href.split('?')[0]);$('s1').hidden=true;$('s2').hidden=false;$('dl').focus()};
+ui();
+</script>
+</body>
+</html>
